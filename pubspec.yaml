@@ -36,6 +36,12 @@ dependencies:
   cupertino_icons: ^1.0.8
   http: ^1.1.0
   animated_rotation: ^2.0.0
+  carousel_slider: ^5.1.1
+  shared_preferences: ^2.2.2
+  shimmer: ^3.0.0
+  scrollview_observer: ^1.26.2
+
+
 
 
 
@@ -51,11 +57,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
-  flutter_launcher_icons: ^0.13.1
-flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: "assets/photos/logo.png"
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

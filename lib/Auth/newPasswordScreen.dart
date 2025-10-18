@@ -1,30 +1,32 @@
-import 'package:e_commerce_flutter/verifyCodeScreen.dart';
 import 'package:flutter/material.dart';
-import 'ApiManager.dart';
+import '../API/ApiManager.dart';
+import '../Animations/Colors.dart';
+import 'SignIn.dart';
 
-class ForgetPasswordScreen extends StatefulWidget {
-  const ForgetPasswordScreen({super.key});
-  static const String id = 'forget_password';
+class NewPasswordScreen extends StatefulWidget {
+  const NewPasswordScreen({super.key});
+  static const String id = 'new_password';
 
   @override
-  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+  State<NewPasswordScreen> createState() => _NewPasswordScreenState();
 }
 
-class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
+class _NewPasswordScreenState extends State<NewPasswordScreen> {
   final TextEditingController emailController = TextEditingController();
+  final TextEditingController passController = TextEditingController();
   bool loading = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.primaryColor,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text("Forgot Password",
+              const Text("New Password",
                   style: TextStyle(fontSize: 24, color: Colors.white)),
               const SizedBox(height: 20),
               TextField(
@@ -36,21 +38,33 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 ),
               ),
               const SizedBox(height: 20),
+              TextField(
+                controller: passController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  hintText: "Enter new password",
+                  filled: true,
+                  fillColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: loading
                     ? null
                     : () async {
                   setState(() => loading = true);
-                  final result = await ApiService.forgetPassword(
-                    emailController.text.trim(),
+                  final result = await ApiService.resetPassword(
+                    email: emailController.text.trim(),
+                    newPassword: passController.text.trim(),
                   );
                   setState(() => loading = false);
 
                   if (result == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Reset code sent!")),
+                      const SnackBar(
+                          content: Text("Password changed successfully!")),
                     );
-                    Navigator.pushNamed(context, VerifyCodeScreen.id);
+                    Navigator.pushReplacementNamed(context, Signin.id);
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(result)),
@@ -59,7 +73,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 },
                 child: loading
                     ? const CircularProgressIndicator(color: Colors.black)
-                    : const Text("Send Code"),
+                    : const Text("Change Password"),
               ),
             ],
           ),

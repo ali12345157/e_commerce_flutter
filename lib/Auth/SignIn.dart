@@ -1,9 +1,13 @@
-import 'package:e_commerce_flutter/ApiManager.dart';
-import 'package:e_commerce_flutter/HomeScreen.dart';
+
 import 'package:flutter/material.dart';
-import 'package:e_commerce_flutter/SignUp.dart';
-import 'Colors.dart';
-import 'ForgetPasswordScreen.dart';
+import 'package:e_commerce_flutter/Auth/SignUp.dart';
+
+import '../API/ApiManager.dart';
+import '../Animations/BottomNavigationBar.dart';
+import '../Animations/Colors.dart';
+import '../Home/HomeScreen.dart';
+import 'forgetPasswordScreen.dart';
+
 
 
 class Signin extends StatefulWidget {
@@ -141,13 +145,8 @@ class _SigninState extends State<Signin> {
                           );
 
                           if (errorMessage == null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Login Successful!'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                            Navigator.pushReplacementNamed(context, Homescreen.id);
+
+                            Navigator.pushReplacementNamed(context, BottomNavigationBarExample.id);
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(

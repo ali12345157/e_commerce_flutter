@@ -1,10 +1,9 @@
-import 'package:e_commerce_flutter/ApiManager.dart';
-import 'package:e_commerce_flutter/SignIn.dart';
 import 'package:flutter/material.dart';
-import 'package:e_commerce_flutter/SignUp.dart';
-import 'Colors.dart';
-import 'HomeScreen.dart';
-import 'ResponseSignUp.dart';
+
+import '../API/ApiManager.dart';
+import '../API/ResponseSignUp.dart';
+import '../Animations/BottomNavigationBar.dart';
+import '../Animations/Colors.dart';
 
 class Signup extends StatelessWidget {
   static const String id = 'signup_screen';
@@ -187,43 +186,31 @@ TextEditingController rePasswordController = TextEditingController();
 
                 SizedBox(
                   width: double.infinity,
-                  child:ElevatedButton(
+                  child:
+
+                  ElevatedButton(
                     onPressed: () async {
-                      if (formKey.currentState!.validate()) {
-                        final user = ResponseSignUp(
-                          name: nameController.text,
-                          email: emailController.text,
-                          password: passwordController.text,
-                          rePassword: rePasswordController.text,
-                          phone: phoneController.text,
+                      final user = ResponseSignUp(
+                        name: nameController.text,
+                        email: emailController.text,
+                        password: passwordController.text,
+                        rePassword: rePasswordController.text,
+                        phone: phoneController.text,
+                      );
+
+                      final error = await ApiService.signUp(user);
+                      if (error == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text("Signup successful!")),
                         );
-
-                        String? errorMessage = await ApiService.signUp(user);
-
-                        if (errorMessage == null) {
-                          Navigator.pushNamed(context, Signin.id);
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(errorMessage),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
-                        }
+                        Navigator.pushNamed(context, BottomNavigationBarExample.id);
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("$error")),
+                        );
                       }
                     },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: AppColors.primaryColor,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      "Sign Up",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
+                    child: const Text("Sign Up"),
                   )
 
                 ),

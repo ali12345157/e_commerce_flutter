@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'ApiManager.dart';
-import 'Colors.dart';
+import '../API/ApiManager.dart';
+import '../Animations/Colors.dart';
 import 'newPasswordScreen.dart';
 
 class VerifyCodeScreen extends StatefulWidget {

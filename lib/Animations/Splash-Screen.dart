@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'package:e_commerce_flutter/SignIn.dart';
 import 'package:flutter/material.dart';
-
-import 'HomeScreen.dart';
+import '../Auth/SignIn.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String id = 'splash_screen';
@@ -16,8 +14,8 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    Timer(Duration(seconds: 2), () {
-      Navigator.pushReplacementNamed(context,Signin.id);
+    Timer(const Duration(seconds: 2), () {
+      Navigator.pushReplacementNamed(context, Signin.id);
     });
   }
 
